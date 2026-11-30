@@ -51,7 +51,7 @@ def parse_hatch_data(data: pd.DataFrame) -> pd.DataFrame:
 
     # Sort and remove duplicates
     parsed = parsed.sort_values(by=["Start Time"], ascending=True)
-    parsed = parsed.drop_duplicates(subset=["Start Time"], keep=False)
+    parsed = parsed.drop_duplicates(subset=["Start Time"], keep="first")
 
     # Reindex and add missing days
     idx = pd.date_range(
